@@ -10,6 +10,13 @@ export interface SearchField {
   icon: "location" | "calendar";
 }
 
+export interface InlineIntroSegment {
+  type: "text" | "image";
+  content?: string;
+  src?: string;
+  alt?: string;
+}
+
 export interface VillaDetail {
   label: string;
   value: string;
@@ -93,6 +100,34 @@ export const siteData = {
       ],
     },
     scrollHint: "Scroll to explore",
+  },
+  intro: {
+    eyebrow: "The Island Stayz Vision",
+    badge: "Runaway Bay",
+    segments: [
+      { type: "text", content: "Curated " },
+      {
+        type: "image",
+        src: "/images/Tamarind Tree Resort 1003514504.jpg",
+        alt: "Covered stone terrace entrance at Tamarind Tree Resort",
+      },
+      { type: "text", content: " island stays for " },
+      {
+        type: "image",
+        src: "/images/Tamarind Tree Resort 1003514520.jpg",
+        alt: "Poolside terrace surrounded by tropical palms",
+      },
+      { type: "text", content: " unhurried days, simple planning, and " },
+      {
+        type: "image",
+        src: "/images/Tamarind Tree Resort 1003514505.jpg",
+        alt: "Shaded tropical lawn and grounds in Runaway Bay",
+      },
+      { type: "text", content: " memorable time across Jamaica." },
+    ] satisfies InlineIntroSegment[],
+    body: "Island Stayz is designed as one calm place to discover your stay, plan your dates, and arrange island travel details with ease.",
+    ctaLabel: "Explore the villa",
+    ctaHref: "#villa",
   },
   featuredVilla: {
     eyebrow: "Featured Villa",
