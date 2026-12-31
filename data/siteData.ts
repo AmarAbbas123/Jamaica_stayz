@@ -81,6 +81,17 @@ export const siteData = {
       ] satisfies SearchField[],
       ctaLabel: "Check Dates",
     },
+    atmosphereSlider: {
+      label: "Atmosphere",
+      morningLabel: "Morning",
+      sunsetLabel: "Sunset",
+      stages: [
+        { max: 25, label: "Morning Light" },
+        { max: 60, label: "Midday Sun" },
+        { max: 85, label: "Golden Hour" },
+        { max: 100, label: "Island Sunset" },
+      ],
+    },
     scrollHint: "Scroll to explore",
   },
   featuredVilla: {
