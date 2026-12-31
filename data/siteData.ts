@@ -22,6 +22,12 @@ export interface VillaDetail {
   value: string;
 }
 
+export interface BookingCardField {
+  label: string;
+  value: string;
+  muted?: boolean;
+}
+
 export interface GalleryPhoto {
   id: string;
   src: string;
@@ -131,25 +137,46 @@ export const siteData = {
   },
   featuredVilla: {
     eyebrow: "Featured Villa",
-    name: "Tamarind Tree Villa",
+    badge: "Runaway Bay, Jamaica",
+    name: "Tamarind Tree Resort",
     location: "Runaway Bay, Jamaica",
     bedrooms: "3 bedrooms",
     price: "US$310 a night",
-    ctaLabel: "View villa",
+    rateAmount: "US$310",
+    rateUnit: "per night",
+    ctaLabel: "View villa gallery",
     ctaHref: "#gallery",
     image: {
       src: "/images/Tamarind Tree Resort 1003514520.jpg",
-      alt: "Tamarind Tree Villa pool deck and tropical surroundings in Runaway Bay, Jamaica",
+      alt: "Tamarind Tree Resort pool deck and tropical surroundings in Runaway Bay, Jamaica",
     },
     details: [
+      { label: "Property", value: "Tamarind Tree Resort" },
       { label: "Location", value: "Runaway Bay, Jamaica" },
       { label: "Accommodation", value: "3 bedrooms" },
       { label: "Nightly rate", value: "US$310 a night" },
       { label: "Bathrooms", value: "To be confirmed" },
       { label: "Maximum guests", value: "To be confirmed" },
       { label: "Check-in & check-out", value: "To be confirmed" },
-      { label: "House details", value: "To be confirmed" },
+      { label: "Amenities & house rules", value: "To be confirmed" },
     ] satisfies VillaDetail[],
+    bookingCard: {
+      badge: "Preview Only",
+      subtitle: "Tamarind Tree Resort · 3 bedrooms",
+      fields: [
+        { label: "Check-in", value: "Select date" },
+        { label: "Check-out", value: "Select date" },
+        { label: "Guests", value: "To be confirmed", muted: true },
+      ] satisfies BookingCardField[],
+      summaryRows: [
+        { label: "Nightly rate", value: "US$310 a night" },
+        { label: "Taxes & fees", value: "To be confirmed", muted: true },
+        { label: "Cancellation terms", value: "To be confirmed", muted: true },
+      ] satisfies BookingCardField[],
+      buttonLabel: "View Villa Spaces",
+      buttonHref: "#spaces",
+      note: "Display template only — online booking & card payments to be connected.",
+    },
   },
   gallery: {
     eyebrow: "Villa Gallery",

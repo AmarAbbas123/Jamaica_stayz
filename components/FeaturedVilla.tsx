@@ -1,99 +1,168 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteData } from "@/data/siteData";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function FeaturedVilla() {
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const villa = siteData.featuredVilla;
+
+  useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const revealEls = sectionEl.querySelectorAll("[data-villa-reveal]");
+      const maskEl = sectionEl.querySelector("[data-villa-mask]");
+      const innerImgEl = sectionEl.querySelector("[data-villa-photo-inner]");
+
+      gsap.from(revealEls, {
+        y: 26,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionEl,
+          start: "top 78%",
+          once: true,
+        },
+      });
+
+      if (maskEl) {
+        gsap.fromTo(
+          maskEl,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1.15,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: maskEl,
+              start: "top 82%",
+              once: true,
+            },
+          },
+        );
+      }
+
+      if (innerImgEl) {
+        gsap.fromTo(
+          innerImgEl,
+          { scale: 1.08 },
+          {
+            scale: 1,
+            duration: 1.25,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: maskEl ?? innerImgEl,
+              start: "top 82%",
+              once: true,
+            },
+          },
+        );
+      }
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, []);
 
   return (
     <section
       id="villa"
+      ref={sectionRef}
       aria-labelledby="featured-villa-heading"
-      className="bg-white py-20 text-[#14302C] sm:py-24 lg:py-32"
+      className="bg-[#FDF5C6] py-20 text-[#0B131C] sm:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Large Villa Photo */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.85,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="lg:col-span-6"
-          >
-            <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#14302C]/5">
-              <Image
-                src={villa.image.src}
-                alt={villa.image.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-              />
-            </div>
-          </motion.div>
-
-          {/* Villa Summary & Details */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.85,
-              delay: prefersReducedMotion ? 0 : 0.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="lg:col-span-6"
-          >
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-[#8A6D2F]" />
-              <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#8A6D2F] sm:text-xs">
-                {villa.eyebrow}
-              </p>
-            </div>
-
-            <h2
-              id="featured-villa-heading"
-              className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.01em] text-[#14302C] sm:text-5xl"
-            >
-              {villa.name}
-            </h2>
-
-            <p className="mt-3 text-base font-normal text-[#14302C]/75 sm:text-lg">
-              {villa.location}
+        {/* Section Header */}
+        <div data-villa-reveal className="max-w-3xl">
+          <div className="flex flex-wrap items-center gap-3">
+            <span aria-hidden="true" className="h-[2px] w-8 bg-[#01BF63]" />
+            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#0B131C]/75 sm:text-xs">
+              {villa.eyebrow}
             </p>
+            <span className="inline-flex items-center rounded-full bg-[#ECFF07] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C]">
+              {villa.badge}
+            </span>
+          </div>
 
-            {/* Primary Facts: Bedrooms & Rate */}
-            <div className="mt-7 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-y border-[#14302C]/12 py-5">
-              <span className="font-serif text-2xl font-normal text-[#14302C] sm:text-[1.75rem]">
-                {villa.price}
-              </span>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#8A6D2F]" />
-              <span className="text-sm uppercase tracking-[0.18em] text-[#14302C]/80">
-                {villa.bedrooms}
-              </span>
+          <h2
+            id="featured-villa-heading"
+            className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.01em] text-[#0B131C] sm:text-5xl lg:text-[3.5rem]"
+          >
+            {villa.name}
+          </h2>
+
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#0B131C]/80 sm:text-base">
+            <span>{villa.location}</span>
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#01BF63]"
+            />
+            <span>{villa.bedrooms}</span>
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#01BF63]"
+            />
+            <span className="font-medium text-[#0B131C]">{villa.price}</span>
+          </div>
+        </div>
+
+        {/* Two-Column Editorial Layout: Villa Photo + Specs Left / Booking Card Right */}
+        <div className="mt-10 grid grid-cols-1 items-start gap-10 sm:mt-12 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Masked Reveal Photo + Factual Details */}
+          <div className="lg:col-span-7">
+            <div
+              data-villa-mask
+              className="overflow-hidden rounded-2xl bg-[#37263A]/10 shadow-[0_24px_60px_-24px_rgba(11,19,28,0.2)]"
+            >
+              <div data-villa-photo-inner className="will-change-transform">
+                <motion.div
+                  whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+                  transition={{ duration: 0.65, ease: "easeOut" }}
+                  className="relative aspect-[4/3] w-full sm:aspect-[16/11]"
+                >
+                  <Image
+                    src={villa.image.src}
+                    alt={villa.image.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover object-center"
+                  />
+                </motion.div>
+              </div>
             </div>
 
-            {/* Structured Detail Rows */}
-            <dl className="mt-6 divide-y divide-[#14302C]/10">
+            {/* Property Fact Table */}
+            <dl
+              data-villa-reveal
+              className="mt-8 divide-y divide-[#0B131C]/12 border-y border-[#0B131C]/12"
+            >
               {villa.details.map((detail) => (
                 <div
                   key={detail.label}
                   className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                 >
-                  <dt className="text-xs uppercase tracking-[0.16em] text-[#14302C]/60">
+                  <dt className="text-xs uppercase tracking-[0.16em] text-[#0B131C]/65">
                     {detail.label}
                   </dt>
                   <dd
                     className={`text-sm sm:text-right ${
                       detail.value === "To be confirmed"
-                        ? "italic text-[#14302C]/55"
-                        : "font-medium text-[#14302C]"
+                        ? "italic text-[#0B131C]/55"
+                        : "font-medium text-[#0B131C]"
                     }`}
                   >
                     {detail.value}
@@ -101,30 +170,119 @@ export function FeaturedVilla() {
                 </div>
               ))}
             </dl>
+          </div>
 
-            {/* CTA */}
-            <div className="mt-9">
-              <a
-                href={villa.ctaHref}
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#14302C] px-8 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#8A6D2F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A6D2F]"
-              >
-                <span>{villa.ctaLabel}</span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4 stroke-current"
-                  fill="none"
-                  strokeWidth={1.6}
+          {/* Right Column: Display-Only Booking Card */}
+          <div data-villa-reveal className="lg:col-span-5 lg:sticky lg:top-28">
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="rounded-3xl border border-[#0B131C]/10 bg-white p-6 text-[#0B131C] shadow-[0_24px_60px_-20px_rgba(11,19,28,0.16)] sm:p-8"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[#0B131C]/10 pb-5">
+                <div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-serif text-3xl font-medium text-[#0B131C] sm:text-4xl">
+                      {villa.rateAmount}
+                    </span>
+                    <span className="text-sm text-[#0B131C]/65">
+                      {villa.rateUnit}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs tracking-[0.04em] text-[#0B131C]/70">
+                    {villa.bookingCard.subtitle}
+                  </p>
+                </div>
+
+                <span className="inline-flex shrink-0 items-center rounded-full bg-[#ECFF07] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C]">
+                  {villa.bookingCard.badge}
+                </span>
+              </div>
+
+              {/* Display-Only Date & Guest Fields */}
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {villa.bookingCard.fields.map((field, index) => (
+                  <div
+                    key={field.label}
+                    className={`rounded-2xl border border-[#0B131C]/12 bg-[#FDF5C6]/35 px-4 py-3 ${
+                      index === 2 ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[#0B131C]/60">
+                      {field.label}
+                    </span>
+                    <span
+                      className={`mt-1 block text-sm ${
+                        field.muted
+                          ? "italic text-[#0B131C]/60"
+                          : "font-medium text-[#0B131C]"
+                      }`}
+                    >
+                      {field.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Rate Breakdown Preview */}
+              <dl className="mt-6 space-y-3 border-t border-[#0B131C]/10 pt-5">
+                {villa.bookingCard.summaryRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex items-center justify-between gap-4 text-sm"
+                  >
+                    <dt className="text-[#0B131C]/70">{row.label}</dt>
+                    <dd
+                      className={
+                        row.muted
+                          ? "italic text-[#0B131C]/55"
+                          : "font-medium text-[#0B131C]"
+                      }
+                    >
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              {/* Action Buttons */}
+              <div className="mt-7 flex flex-col gap-3">
+                <motion.a
+                  href={villa.bookingCard.buttonHref}
+                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-[#01BF63] px-6 text-xs font-medium uppercase tracking-[0.2em] text-[#0B131C] transition-colors duration-300 hover:bg-[#ECFF07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01BF63]"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 12h14m-5-5 5 5-5 5"
-                  />
-                </svg>
-              </a>
-            </div>
-          </motion.div>
+                  <span>{villa.bookingCard.buttonLabel}</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 stroke-current"
+                    fill="none"
+                    strokeWidth={1.8}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M5 12h14m-5-5 5 5-5 5"
+                    />
+                  </svg>
+                </motion.a>
+
+                <a
+                  href={villa.ctaHref}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[#0B131C]/15 px-6 text-xs font-medium uppercase tracking-[0.18em] text-[#0B131C] transition-colors duration-300 hover:border-[#01BF63] hover:bg-[#01BF63]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01BF63]"
+                >
+                  {villa.ctaLabel}
+                </a>
+              </div>
+
+              <p className="mt-5 text-center text-xs leading-relaxed text-[#0B131C]/60">
+                {villa.bookingCard.note}
+              </p>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
