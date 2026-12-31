@@ -36,11 +36,15 @@ export const siteData = {
   header: {
     navLinks: [
       { label: "The Villa", href: "#villa" },
+      { label: "Spaces", href: "#spaces" },
       { label: "Gallery", href: "#gallery" },
       { label: "Ocho Rios", href: "#attraction" },
       { label: "Services", href: "#coming-soon" },
-      { label: "Contact", href: "#footer" },
     ] satisfies NavLink[],
+    cta: {
+      label: "Contact",
+      href: "#footer",
+    },
     mobileMenuLabel: "Menu",
     closeMenuLabel: "Close",
   },
