@@ -28,6 +28,17 @@ export interface BookingCardField {
   muted?: boolean;
 }
 
+export interface VillaSpace {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  detailLabel: string;
+  detailValue: string;
+  src: string;
+  alt: string;
+}
+
 export interface GalleryPhoto {
   id: string;
   src: string;
@@ -177,6 +188,75 @@ export const siteData = {
       buttonHref: "#spaces",
       note: "Display template only — online booking & card payments to be connected.",
     },
+  },
+  villaSpaces: {
+    eyebrow: "Villa Spaces",
+    badge: "Swipe or Drag",
+    title: "Spaces Across Tamarind Tree Resort",
+    subtitle:
+      "Browse the indoor and outdoor areas of the property. Room measurements and full specifications are marked to be confirmed.",
+    items: [
+      {
+        id: "space-pool-terrace",
+        index: "01",
+        title: "Poolside Terrace",
+        category: "Outdoor",
+        detailLabel: "Specifications",
+        detailValue: "To be confirmed",
+        src: "/images/Tamarind Tree Resort 1003547032.jpg",
+        alt: "Sunlit pool terrace and exterior facade at Tamarind Tree Resort",
+      },
+      {
+        id: "space-veranda",
+        index: "02",
+        title: "Covered Veranda",
+        category: "Entrance",
+        detailLabel: "Specifications",
+        detailValue: "To be confirmed",
+        src: "/images/Tamarind Tree Resort 1003514504.jpg",
+        alt: "Covered stone terrace entrance with potted tropical plants",
+      },
+      {
+        id: "space-living",
+        index: "03",
+        title: "Living & Dining Area",
+        category: "Interior",
+        detailLabel: "Specifications",
+        detailValue: "To be confirmed",
+        src: "/images/Tamarind Tree Resort 1003514510.jpg",
+        alt: "Tiled interior living and dining space at Tamarind Tree Resort",
+      },
+      {
+        id: "space-bedroom",
+        index: "04",
+        title: "Bedroom Suite",
+        category: "3 Bedrooms",
+        detailLabel: "Bed setup & sizing",
+        detailValue: "To be confirmed",
+        src: "/images/Tamarind Tree Resort 1003514512.jpg",
+        alt: "Guest bedroom with natural light and crisp patterned bedding",
+      },
+      {
+        id: "space-kitchen",
+        index: "05",
+        title: "Kitchen & Dining",
+        category: "Interior",
+        detailLabel: "Specifications",
+        detailValue: "To be confirmed",
+        src: "/images/Tamarind Tree Resort 1003514514.jpg",
+        alt: "Kitchen and dining room inside Tamarind Tree Resort",
+      },
+      {
+        id: "space-grounds",
+        index: "06",
+        title: "Tropical Grounds",
+        category: "Outdoors",
+        detailLabel: "Specifications",
+        detailValue: "To be confirmed",
+        src: "/images/Tamarind Tree Resort 1003514505.jpg",
+        alt: "Shaded green lawn and mature trees on the resort grounds",
+      },
+    ] satisfies VillaSpace[],
   },
   gallery: {
     eyebrow: "Villa Gallery",
