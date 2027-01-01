@@ -260,8 +260,9 @@ export const siteData = {
   },
   gallery: {
     eyebrow: "Villa Gallery",
-    title: "Inside Tamarind Tree Villa",
-    subtitle: "Select any photograph to view full screen.",
+    badge: "6 Photographs",
+    title: "Inside Tamarind Tree Resort",
+    subtitle: "Select any photograph to view full screen or swipe on mobile.",
     photos: [
       {
         id: "pool-terrace",
