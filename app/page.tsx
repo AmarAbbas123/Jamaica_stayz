@@ -8,7 +8,7 @@ import { Attraction } from "@/components/Attraction";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-[#0B131C]">
+    <div className="min-h-screen bg-white text-deep-green">
       <Header />
       <main>
         <Hero />

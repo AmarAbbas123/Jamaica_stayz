@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --color-white: #ffffff;
-  --color-green: #01bf63;
-  --color-yellow: #ecff07;
-  --color-cream: #fdf5c6;
-  --color-plum: #37263a;
-  --color-ink: #0b131c;
+  --brand-deep-green: #024e13;
+  --brand-logo-green: #026310;
+  --brand-bright-green: #028808;
+  --brand-sun-yellow: #fdf703;
+  --brand-gold: #fdc802;
+  --brand-soft-cream: #fcf7c9;
+  --brand-white: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--color-white);
-  --color-foreground: var(--color-ink);
-  --color-brand-green: var(--color-green);
-  --color-brand-yellow: var(--color-yellow);
-  --color-brand-cream: var(--color-cream);
-  --color-brand-plum: var(--color-plum);
-  --color-brand-ink: var(--color-ink);
+  --color-background: var(--brand-white);
+  --color-foreground: var(--brand-deep-green);
+  --color-deep-green: var(--brand-deep-green);
+  --color-logo-green: var(--brand-logo-green);
+  --color-bright-green: var(--brand-bright-green);
+  --color-sun-yellow: var(--brand-sun-yellow);
+  --color-gold: var(--brand-gold);
+  --color-soft-cream: var(--brand-soft-cream);
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
 }
@@ -49,8 +51,8 @@ html.lenis body {
 }
 
 body {
-  background-color: var(--color-white);
-  color: var(--color-ink);
+  background-color: var(--brand-white);
+  color: var(--brand-deep-green);
   font-family: var(--font-sans);
   overflow-x: hidden;
 }

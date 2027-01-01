@@ -56,6 +56,12 @@ export const siteData = {
     name: "Island Stayz",
     domain: "JamaicaStayz.com",
     tagline: "Private Villa Stays in Jamaica",
+    logo: {
+      src: "/images/logo.png",
+      alt: "Island Stayz — Jamaica Vacation Rentals",
+      width: 2000,
+      height: 688,
+    },
   },
   metadata: {
     title: "Island Stayz — Private Villa Stays in Jamaica",

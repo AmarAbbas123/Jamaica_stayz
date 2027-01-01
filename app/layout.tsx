@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${jost.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-white text-[#0B131C] font-sans selection:bg-[#01BF63] selection:text-[#0B131C]">
+      <body className="min-h-full bg-white text-deep-green font-sans selection:bg-logo-green selection:text-white">
         <MotionProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </MotionProvider>

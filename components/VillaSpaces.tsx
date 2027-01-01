@@ -107,7 +107,7 @@ export function VillaSpaces() {
       id="spaces"
       ref={sectionRef}
       aria-labelledby="villa-spaces-heading"
-      className="border-t border-[#0B131C]/10 bg-white py-20 text-[#0B131C] sm:py-28 lg:py-36"
+      className="border-t border-deep-green/12 bg-white py-20 text-deep-green sm:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Header & Scroll Controls */}
@@ -117,23 +117,23 @@ export function VillaSpaces() {
         >
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-3">
-              <span aria-hidden="true" className="h-[2px] w-8 bg-[#01BF63]" />
-              <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#0B131C]/75 sm:text-xs">
+              <span aria-hidden="true" className="h-[2px] w-8 bg-gold" />
+              <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-deep-green/80 sm:text-xs">
                 {spaces.eyebrow}
               </p>
-              <span className="inline-flex items-center rounded-full bg-[#ECFF07] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C]">
+              <span className="inline-flex items-center rounded-full bg-sun-yellow px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-deep-green">
                 {spaces.badge}
               </span>
             </div>
 
             <h2
               id="villa-spaces-heading"
-              className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.01em] text-[#0B131C] sm:text-5xl"
+              className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.01em] text-deep-green sm:text-5xl"
             >
               {spaces.title}
             </h2>
 
-            <p className="mt-4 text-sm font-light leading-relaxed text-[#0B131C]/75 sm:text-base">
+            <p className="mt-4 text-sm font-light leading-relaxed text-deep-green/80 sm:text-base">
               {spaces.subtitle}
             </p>
           </div>
@@ -146,7 +146,7 @@ export function VillaSpaces() {
               whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               aria-label="Scroll villa spaces left"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#0B131C]/15 bg-white text-[#0B131C] transition-colors duration-300 hover:border-[#01BF63] hover:bg-[#01BF63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01BF63]"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-logo-green/35 bg-white text-logo-green transition-colors duration-300 hover:border-bright-green hover:bg-bright-green hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-green"
             >
               <svg
                 aria-hidden="true"
@@ -170,7 +170,7 @@ export function VillaSpaces() {
               whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               aria-label="Scroll villa spaces right"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-[#01BF63] text-[#0B131C] transition-colors duration-300 hover:bg-[#ECFF07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01BF63]"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-logo-green text-white transition-colors duration-300 hover:bg-bright-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-green"
             >
               <svg
                 aria-hidden="true"
@@ -207,11 +207,11 @@ export function VillaSpaces() {
               key={space.id}
               whileHover={prefersReducedMotion ? undefined : { y: -4 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="group w-[82vw] max-w-[330px] shrink-0 snap-start rounded-2xl border border-[#0B131C]/10 bg-white p-3.5 shadow-[0_16px_40px_-24px_rgba(11,19,28,0.22)] transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(11,19,28,0.24)] sm:w-[340px] sm:max-w-none lg:w-[370px]"
+              className="group w-[82vw] max-w-[330px] shrink-0 snap-start rounded-2xl border border-deep-green/12 bg-white p-3.5 shadow-[0_16px_40px_-24px_rgba(2,78,19,0.2)] transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(2,78,19,0.25)] sm:w-[340px] sm:max-w-none lg:w-[370px]"
             >
               <div
                 data-space-mask
-                className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-[#FDF5C6]"
+                className="relative aspect-[4/4.4] w-full overflow-hidden rounded-xl bg-soft-cream"
               >
                 <Image
                   src={space.src}
@@ -222,26 +222,26 @@ export function VillaSpaces() {
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
 
-                <span className="absolute left-3.5 top-3.5 inline-flex items-center rounded-full bg-[#FDF5C6]/95 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C] backdrop-blur-sm">
+                <span className="absolute left-3.5 top-3.5 inline-flex items-center rounded-full bg-soft-cream/95 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-deep-green backdrop-blur-sm">
                   {space.category}
                 </span>
               </div>
 
               <div className="px-1.5 pb-1.5 pt-4">
                 <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-serif text-2xl font-normal text-[#0B131C]">
+                  <h3 className="font-serif text-2xl font-normal text-deep-green">
                     {space.title}
                   </h3>
-                  <span className="text-xs font-medium tracking-[0.14em] text-[#01BF63]">
+                  <span className="text-xs font-medium tracking-[0.14em] text-logo-green">
                     {space.index}
                   </span>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#0B131C]/10 pt-3 text-xs">
-                  <span className="uppercase tracking-[0.14em] text-[#0B131C]/60">
+                <div className="mt-3 flex items-center justify-between gap-3 border-t border-deep-green/12 pt-3 text-xs">
+                  <span className="uppercase tracking-[0.14em] text-deep-green/65">
                     {space.detailLabel}
                   </span>
-                  <span className="italic text-[#0B131C]/55">
+                  <span className="italic text-deep-green/60">
                     {space.detailValue}
                   </span>
                 </div>

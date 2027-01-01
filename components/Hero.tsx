@@ -24,60 +24,60 @@ interface SkyKeyframe {
 
 const SKY_KEYFRAMES: SkyKeyframe[] = [
   {
-    // 06:00 — Dawn
+    // 06:00 — Dawn (Soft cream horizon over Deep green mist)
     minutes: 360,
-    skyTop: [55, 38, 58, 0.48],
-    skyMid: [253, 245, 198, 0.3],
-    skyBottom: [11, 19, 28, 0.68],
-    tint: [253, 245, 198, 0.14],
+    skyTop: [2, 78, 19, 0.45],
+    skyMid: [252, 247, 201, 0.3],
+    skyBottom: [2, 78, 19, 0.72],
+    tint: [252, 247, 201, 0.14],
     brightness: 0.92,
     saturate: 0.94,
     contrast: 1.0,
     sepia: 0.06,
   },
   {
-    // 09:00 — Crisp Morning
+    // 09:00 — Crisp Morning (Logo green + Soft cream)
     minutes: 540,
-    skyTop: [1, 191, 99, 0.14],
-    skyMid: [253, 245, 198, 0.18],
-    skyBottom: [11, 19, 28, 0.56],
-    tint: [253, 245, 198, 0.06],
+    skyTop: [2, 99, 16, 0.14],
+    skyMid: [252, 247, 201, 0.18],
+    skyBottom: [2, 78, 19, 0.58],
+    tint: [252, 247, 201, 0.06],
     brightness: 1.03,
     saturate: 1.05,
     contrast: 1.02,
     sepia: 0,
   },
   {
-    // 13:00 — Midday Sun
+    // 13:00 — Midday Sun (Bright tropical light)
     minutes: 780,
-    skyTop: [1, 191, 99, 0.08],
-    skyMid: [236, 255, 7, 0.1],
-    skyBottom: [11, 19, 28, 0.52],
-    tint: [236, 255, 7, 0.04],
+    skyTop: [2, 99, 16, 0.08],
+    skyMid: [253, 247, 3, 0.09],
+    skyBottom: [2, 78, 19, 0.54],
+    tint: [253, 247, 3, 0.04],
     brightness: 1.06,
     saturate: 1.08,
     contrast: 1.04,
     sepia: 0,
   },
   {
-    // 18:00 — Golden Sunset
+    // 18:00 — Golden Sunset (Gold horizon + Deep green twilight)
     minutes: 1080,
-    skyTop: [55, 38, 58, 0.64],
-    skyMid: [236, 255, 7, 0.28],
-    skyBottom: [55, 38, 58, 0.84],
-    tint: [236, 255, 7, 0.16],
-    brightness: 0.93,
+    skyTop: [2, 78, 19, 0.62],
+    skyMid: [253, 200, 2, 0.32],
+    skyBottom: [2, 78, 19, 0.86],
+    tint: [253, 200, 2, 0.18],
+    brightness: 0.92,
     saturate: 1.22,
     contrast: 1.05,
-    sepia: 0.2,
+    sepia: 0.22,
   },
   {
     // 20:00 — Dusk
     minutes: 1200,
-    skyTop: [55, 38, 58, 0.82],
-    skyMid: [55, 38, 58, 0.58],
-    skyBottom: [11, 19, 28, 0.9],
-    tint: [55, 38, 58, 0.34],
+    skyTop: [2, 78, 19, 0.82],
+    skyMid: [2, 78, 19, 0.58],
+    skyBottom: [2, 78, 19, 0.92],
+    tint: [2, 78, 19, 0.36],
     brightness: 0.72,
     saturate: 0.88,
     contrast: 1.06,
@@ -86,10 +86,10 @@ const SKY_KEYFRAMES: SkyKeyframe[] = [
   {
     // 23:00 — Island Night
     minutes: 1380,
-    skyTop: [11, 19, 28, 0.9],
-    skyMid: [55, 38, 58, 0.76],
-    skyBottom: [11, 19, 28, 0.95],
-    tint: [11, 19, 28, 0.48],
+    skyTop: [2, 78, 19, 0.92],
+    skyMid: [2, 78, 19, 0.8],
+    skyBottom: [2, 78, 19, 0.96],
+    tint: [2, 78, 19, 0.5],
     brightness: 0.56,
     saturate: 0.76,
     contrast: 1.1,
@@ -345,7 +345,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Hero"
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#37263A] text-white"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-deep-green text-white"
     >
       {/* Background Photo with Soft Wipe + Desktop Parallax + Dynamic Photo Tint */}
       <div ref={photoMaskRef} className="pointer-events-none absolute inset-0">
@@ -392,20 +392,20 @@ export function Hero() {
           className="h-56 w-56 rounded-full blur-2xl sm:h-72 sm:w-72"
           style={{
             background:
-              "radial-gradient(circle, rgba(236, 255, 7, 0.42) 0%, rgba(253, 245, 198, 0.22) 45%, transparent 72%)",
+              "radial-gradient(circle, rgba(253, 200, 2, 0.45) 0%, rgba(252, 247, 201, 0.24) 45%, transparent 72%)",
           }}
         />
         {/* Crisp Sun Disc */}
         <div
-          className="absolute left-1/2 top-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_40px_rgba(236,255,7,0.8)] sm:h-14 sm:w-14"
+          className="absolute left-1/2 top-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_40px_rgba(253,247,3,0.75)] sm:h-14 sm:w-14"
           style={{
             background:
-              "radial-gradient(circle at 35% 35%, #FFFFFF 0%, #FDF5C6 45%, #ECFF07 100%)",
+              "radial-gradient(circle at 35% 35%, var(--brand-white) 0%, var(--brand-soft-cream) 42%, var(--brand-sun-yellow) 78%, var(--brand-gold) 100%)",
           }}
         />
       </div>
 
-      {/* Night Crescent & Quiet Sky Glow (19:20–23:00) */}
+      {/* Night Glow (19:20–23:00) */}
       <div
         aria-hidden="true"
         style={{ opacity: sky.nightOpacity }}
@@ -415,10 +415,10 @@ export function Hero() {
           className="h-44 w-44 rounded-full blur-2xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(253, 245, 198, 0.22) 0%, rgba(1, 191, 99, 0.08) 45%, transparent 70%)",
+              "radial-gradient(circle, rgba(252, 247, 201, 0.24) 0%, rgba(2, 99, 16, 0.12) 45%, transparent 70%)",
           }}
         />
-        <div className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FDF5C6]/85 shadow-[0_0_24px_rgba(253,245,198,0.55)]" />
+        <div className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-soft-cream/85 shadow-[0_0_24px_rgba(252,247,201,0.55)]" />
       </div>
 
       {/* Dynamic Sky Gradient Overlay */}
@@ -431,15 +431,15 @@ export function Hero() {
       {/* Base Contrast Scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B131C]/35 via-transparent to-[#0B131C]/75"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-deep-green/35 via-transparent to-deep-green/75"
       />
 
       {/* Foreground Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col px-5 pb-8 pt-28 sm:px-8 sm:pb-12 sm:pt-32 lg:px-12 lg:pb-14">
         <div className="max-w-4xl">
           <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-[2px] w-8 bg-[#ECFF07]" />
-            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#FDF5C6] sm:text-xs">
+            <span aria-hidden="true" className="h-[2px] w-8 bg-gold" />
+            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-soft-cream sm:text-xs">
               {siteData.hero.eyebrow}
             </p>
           </div>
@@ -451,7 +451,7 @@ export function Hero() {
             {siteData.hero.headline}
           </h1>
 
-          <p className="mt-5 max-w-xl text-sm font-light leading-relaxed text-[#FDF5C6]/90 sm:mt-6 sm:text-base md:text-lg">
+          <p className="mt-5 max-w-xl text-sm font-light leading-relaxed text-soft-cream/95 sm:mt-6 sm:text-base md:text-lg">
             {siteData.hero.subtitle}
           </p>
         </div>
@@ -467,12 +467,12 @@ export function Hero() {
           }}
           className="mt-9 w-full sm:mt-12"
         >
-          <div className="rounded-3xl border border-white/20 bg-[#37263A]/72 p-4 backdrop-blur-md shadow-[0_24px_60px_-20px_rgba(11,19,28,0.65)] sm:px-7 sm:py-5">
+          <div className="rounded-3xl border border-white/20 bg-deep-green/80 p-4 shadow-[0_24px_60px_-20px_rgba(2,78,19,0.65)] backdrop-blur-md sm:px-7 sm:py-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
               {/* Left Readout: Prompt + Live Time + Period Badge */}
               <div className="flex flex-wrap items-center justify-between gap-4 lg:min-w-[270px] lg:justify-start">
                 <div>
-                  <span className="block text-[10px] font-medium uppercase tracking-[0.22em] text-[#FDF5C6]/80">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.22em] text-soft-cream/85">
                     {sliderConfig.promptLabel}
                   </span>
                   <div className="mt-1 flex items-center gap-3">
@@ -482,7 +482,7 @@ export function Hero() {
                     >
                       {timeLabel}
                     </span>
-                    <span className="inline-flex items-center rounded-full bg-[#ECFF07] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C]">
+                    <span className="inline-flex items-center rounded-full bg-sun-yellow px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-deep-green">
                       {periodLabel}
                     </span>
                   </div>
@@ -497,16 +497,16 @@ export function Hero() {
                   onPointerMove={handleTrackPointerMove}
                   onPointerUp={stopTrackDragging}
                   onPointerCancel={stopTrackDragging}
-                  className="relative flex h-11 touch-none select-none items-center cursor-grab active:cursor-grabbing"
+                  className="relative flex h-11 cursor-grab touch-none select-none items-center active:cursor-grabbing"
                 >
                   {/* Full Track Background */}
                   <div
                     aria-hidden="true"
-                    className="h-2 w-full overflow-hidden rounded-full bg-white/18"
+                    className="h-2 w-full overflow-hidden rounded-full bg-white/20"
                   >
                     <div
                       style={{ width: `${sliderPercent}%` }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#FDF5C6] via-[#01BF63] to-[#ECFF07]"
+                      className="h-full rounded-full bg-gradient-to-r from-soft-cream via-gold to-sun-yellow"
                     />
                   </div>
 
@@ -527,9 +527,9 @@ export function Hero() {
                   <div
                     aria-hidden="true"
                     style={{ left: `calc(${sliderPercent}% - 13px)` }}
-                    className="pointer-events-none absolute flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 border-[#0B131C] bg-[#ECFF07] shadow-[0_0_18px_rgba(236,255,7,0.65)]"
+                    className="pointer-events-none absolute flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 border-deep-green bg-gold shadow-[0_0_18px_rgba(253,200,2,0.75)]"
                   >
-                    <span className="h-2 w-2 rounded-full bg-[#0B131C]" />
+                    <span className="h-2 w-2 rounded-full bg-deep-green" />
                   </div>
 
                   {/* Accessible Native Range Input for Keyboard & Screen Readers */}
@@ -546,7 +546,7 @@ export function Hero() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-1 rounded-full ring-2 ring-transparent peer-focus-visible:ring-[#01BF63]"
+                    className="pointer-events-none absolute -inset-1 rounded-full ring-2 ring-transparent peer-focus-visible:ring-sun-yellow"
                   />
                 </div>
 
@@ -559,10 +559,10 @@ export function Hero() {
                         key={marker.minutes}
                         type="button"
                         onClick={() => setMinutes(marker.minutes)}
-                        className={`rounded px-1 py-0.5 text-[11px] tabular-nums tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ECFF07] ${
+                        className={`rounded px-1 py-0.5 text-[11px] tabular-nums tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                           isClosest
-                            ? "font-medium text-[#ECFF07]"
-                            : "text-[#FDF5C6]/70 hover:text-white"
+                            ? "font-medium text-gold"
+                            : "text-soft-cream/75 hover:text-white"
                         }`}
                       >
                         {marker.label}
@@ -585,12 +585,12 @@ export function Hero() {
           }}
           className="mt-7 hidden items-center justify-between border-t border-white/15 pt-4 sm:flex"
         >
-          <span className="text-[11px] uppercase tracking-[0.22em] text-white/75">
+          <span className="text-[11px] uppercase tracking-[0.22em] text-white/80">
             {siteData.brand.name} · {siteData.featuredVilla.location}
           </span>
-          <span className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-[#FDF5C6]/85">
+          <span className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-soft-cream/90">
             <span>{siteData.hero.scrollHint}</span>
-            <span aria-hidden="true" className="h-[2px] w-6 bg-[#01BF63]" />
+            <span aria-hidden="true" className="h-[2px] w-6 bg-gold" />
           </span>
         </motion.div>
       </div>

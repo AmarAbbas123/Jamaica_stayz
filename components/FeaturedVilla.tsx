@@ -83,40 +83,40 @@ export function FeaturedVilla() {
       id="villa"
       ref={sectionRef}
       aria-labelledby="featured-villa-heading"
-      className="bg-[#FDF5C6] py-20 text-[#0B131C] sm:py-28 lg:py-36"
+      className="bg-soft-cream py-20 text-deep-green sm:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div data-villa-reveal className="max-w-3xl">
           <div className="flex flex-wrap items-center gap-3">
-            <span aria-hidden="true" className="h-[2px] w-8 bg-[#01BF63]" />
-            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#0B131C]/75 sm:text-xs">
+            <span aria-hidden="true" className="h-[2px] w-8 bg-gold" />
+            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-deep-green/80 sm:text-xs">
               {villa.eyebrow}
             </p>
-            <span className="inline-flex items-center rounded-full bg-[#ECFF07] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C]">
+            <span className="inline-flex items-center rounded-full bg-sun-yellow px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-deep-green">
               {villa.badge}
             </span>
           </div>
 
           <h2
             id="featured-villa-heading"
-            className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.01em] text-[#0B131C] sm:text-5xl lg:text-[3.5rem]"
+            className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.01em] text-deep-green sm:text-5xl lg:text-[3.5rem]"
           >
             {villa.name}
           </h2>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#0B131C]/80 sm:text-base">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-deep-green/85 sm:text-base">
             <span>{villa.location}</span>
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[#01BF63]"
+              className="h-1.5 w-1.5 rounded-full bg-gold"
             />
             <span>{villa.bedrooms}</span>
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[#01BF63]"
+              className="h-1.5 w-1.5 rounded-full bg-gold"
             />
-            <span className="font-medium text-[#0B131C]">{villa.price}</span>
+            <span className="font-medium text-deep-green">{villa.price}</span>
           </div>
         </div>
 
@@ -126,7 +126,7 @@ export function FeaturedVilla() {
           <div className="lg:col-span-7">
             <div
               data-villa-mask
-              className="overflow-hidden rounded-2xl bg-[#37263A]/10 shadow-[0_24px_60px_-24px_rgba(11,19,28,0.2)]"
+              className="overflow-hidden rounded-2xl bg-deep-green/10 shadow-[0_24px_60px_-24px_rgba(2,78,19,0.22)]"
             >
               <div data-villa-photo-inner className="will-change-transform">
                 <motion.div
@@ -148,21 +148,21 @@ export function FeaturedVilla() {
             {/* Property Fact Table */}
             <dl
               data-villa-reveal
-              className="mt-8 divide-y divide-[#0B131C]/12 border-y border-[#0B131C]/12"
+              className="mt-8 divide-y divide-deep-green/14 border-y border-deep-green/14"
             >
               {villa.details.map((detail) => (
                 <div
                   key={detail.label}
                   className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                 >
-                  <dt className="text-xs uppercase tracking-[0.16em] text-[#0B131C]/65">
+                  <dt className="text-xs uppercase tracking-[0.16em] text-deep-green/70">
                     {detail.label}
                   </dt>
                   <dd
                     className={`text-sm sm:text-right ${
                       detail.value === "To be confirmed"
-                        ? "italic text-[#0B131C]/55"
-                        : "font-medium text-[#0B131C]"
+                        ? "italic text-deep-green/60"
+                        : "font-medium text-deep-green"
                     }`}
                   >
                     {detail.value}
@@ -177,24 +177,24 @@ export function FeaturedVilla() {
             <motion.div
               whileHover={prefersReducedMotion ? undefined : { y: -4 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="rounded-3xl border border-[#0B131C]/10 bg-white p-6 text-[#0B131C] shadow-[0_24px_60px_-20px_rgba(11,19,28,0.16)] sm:p-8"
+              className="rounded-3xl border border-deep-green/12 bg-white p-6 text-deep-green shadow-[0_24px_60px_-20px_rgba(2,78,19,0.16)] sm:p-8"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-[#0B131C]/10 pb-5">
+              <div className="flex items-start justify-between gap-4 border-b border-deep-green/12 pb-5">
                 <div>
                   <div className="flex items-baseline gap-2">
-                    <span className="font-serif text-3xl font-medium text-[#0B131C] sm:text-4xl">
+                    <span className="font-serif text-3xl font-medium text-deep-green sm:text-4xl">
                       {villa.rateAmount}
                     </span>
-                    <span className="text-sm text-[#0B131C]/65">
+                    <span className="text-sm text-deep-green/70">
                       {villa.rateUnit}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs tracking-[0.04em] text-[#0B131C]/70">
+                  <p className="mt-1 text-xs tracking-[0.04em] text-deep-green/75">
                     {villa.bookingCard.subtitle}
                   </p>
                 </div>
 
-                <span className="inline-flex shrink-0 items-center rounded-full bg-[#ECFF07] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C]">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-sun-yellow px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-deep-green">
                   {villa.bookingCard.badge}
                 </span>
               </div>
@@ -204,18 +204,18 @@ export function FeaturedVilla() {
                 {villa.bookingCard.fields.map((field, index) => (
                   <div
                     key={field.label}
-                    className={`rounded-2xl border border-[#0B131C]/12 bg-[#FDF5C6]/35 px-4 py-3 ${
+                    className={`rounded-2xl border border-deep-green/12 bg-soft-cream/55 px-4 py-3 ${
                       index === 2 ? "sm:col-span-2" : ""
                     }`}
                   >
-                    <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[#0B131C]/60">
+                    <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-deep-green/65">
                       {field.label}
                     </span>
                     <span
                       className={`mt-1 block text-sm ${
                         field.muted
-                          ? "italic text-[#0B131C]/60"
-                          : "font-medium text-[#0B131C]"
+                          ? "italic text-deep-green/65"
+                          : "font-medium text-deep-green"
                       }`}
                     >
                       {field.value}
@@ -225,18 +225,18 @@ export function FeaturedVilla() {
               </div>
 
               {/* Rate Breakdown Preview */}
-              <dl className="mt-6 space-y-3 border-t border-[#0B131C]/10 pt-5">
+              <dl className="mt-6 space-y-3 border-t border-deep-green/12 pt-5">
                 {villa.bookingCard.summaryRows.map((row) => (
                   <div
                     key={row.label}
                     className="flex items-center justify-between gap-4 text-sm"
                   >
-                    <dt className="text-[#0B131C]/70">{row.label}</dt>
+                    <dt className="text-deep-green/75">{row.label}</dt>
                     <dd
                       className={
                         row.muted
-                          ? "italic text-[#0B131C]/55"
-                          : "font-medium text-[#0B131C]"
+                          ? "italic text-deep-green/60"
+                          : "font-medium text-deep-green"
                       }
                     >
                       {row.value}
@@ -252,7 +252,7 @@ export function FeaturedVilla() {
                   whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
                   transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-[#01BF63] px-6 text-xs font-medium uppercase tracking-[0.2em] text-[#0B131C] transition-colors duration-300 hover:bg-[#ECFF07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01BF63]"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-logo-green px-6 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-bright-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-green"
                 >
                   <span>{villa.bookingCard.buttonLabel}</span>
                   <svg
@@ -272,13 +272,13 @@ export function FeaturedVilla() {
 
                 <a
                   href={villa.ctaHref}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[#0B131C]/15 px-6 text-xs font-medium uppercase tracking-[0.18em] text-[#0B131C] transition-colors duration-300 hover:border-[#01BF63] hover:bg-[#01BF63]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01BF63]"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-logo-green/35 px-6 text-xs font-medium uppercase tracking-[0.18em] text-logo-green transition-colors duration-300 hover:border-bright-green hover:bg-logo-green/5 hover:text-bright-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-green"
                 >
                   {villa.ctaLabel}
                 </a>
               </div>
 
-              <p className="mt-5 text-center text-xs leading-relaxed text-[#0B131C]/60">
+              <p className="mt-5 text-center text-xs leading-relaxed text-deep-green/65">
                 {villa.bookingCard.note}
               </p>
             </motion.div>

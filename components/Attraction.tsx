@@ -85,7 +85,7 @@ export function Attraction() {
       id="attraction"
       ref={sectionRef}
       aria-labelledby="attraction-heading"
-      className="bg-[#37263A] py-20 text-white sm:py-28 lg:py-36"
+      className="bg-deep-green py-20 text-white sm:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -95,11 +95,11 @@ export function Attraction() {
               data-attraction-reveal
               className="flex flex-wrap items-center gap-3"
             >
-              <span aria-hidden="true" className="h-[2px] w-8 bg-[#01BF63]" />
-              <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#FDF5C6]/85 sm:text-xs">
+              <span aria-hidden="true" className="h-[2px] w-8 bg-gold" />
+              <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-soft-cream/90 sm:text-xs">
                 {attraction.eyebrow}
               </p>
-              <span className="inline-flex items-center rounded-full bg-[#ECFF07] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C]">
+              <span className="inline-flex items-center rounded-full bg-sun-yellow px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-deep-green">
                 {attraction.badge}
               </span>
             </div>
@@ -114,27 +114,27 @@ export function Attraction() {
 
             <p
               data-attraction-reveal
-              className="mt-5 max-w-xl text-sm font-light leading-relaxed text-[#FDF5C6]/85 sm:text-base"
+              className="mt-5 max-w-xl text-sm font-light leading-relaxed text-soft-cream/90 sm:text-base"
             >
               {attraction.summary}
             </p>
 
             <dl
               data-attraction-reveal
-              className="mt-8 divide-y divide-white/14 border-y border-white/14"
+              className="mt-8 divide-y divide-white/15 border-y border-white/15"
             >
               {attraction.details.map((detail) => (
                 <div
                   key={detail.label}
                   className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                 >
-                  <dt className="text-xs uppercase tracking-[0.16em] text-[#FDF5C6]/70">
+                  <dt className="text-xs uppercase tracking-[0.16em] text-soft-cream/75">
                     {detail.label}
                   </dt>
                   <dd
                     className={`text-sm sm:text-right ${
                       detail.value === "To be confirmed"
-                        ? "italic text-white/60"
+                        ? "italic text-white/65"
                         : "font-medium text-white"
                     }`}
                   >
@@ -150,7 +150,7 @@ export function Attraction() {
                 whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#01BF63] px-7 text-xs font-medium uppercase tracking-[0.2em] text-[#0B131C] transition-colors duration-300 hover:bg-[#ECFF07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ECFF07]"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-logo-green px-7 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-bright-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 <span>{attraction.ctaLabel}</span>
                 <svg
@@ -174,7 +174,7 @@ export function Attraction() {
           <div className="order-1 lg:order-2 lg:col-span-6">
             <div
               data-attraction-mask
-              className="overflow-hidden rounded-2xl bg-[#0B131C]/30 shadow-[0_28px_70px_-24px_rgba(11,19,28,0.65)]"
+              className="overflow-hidden rounded-2xl bg-black/20 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.45)]"
             >
               <div
                 data-attraction-photo-inner
@@ -194,9 +194,9 @@ export function Attraction() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B131C]/55 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-deep-green/60 via-transparent to-transparent"
                   />
-                  <span className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center rounded-full bg-[#FDF5C6]/95 px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#0B131C] backdrop-blur-sm sm:bottom-5 sm:left-5">
+                  <span className="pointer-events-none absolute bottom-4 left-4 inline-flex items-center rounded-full bg-soft-cream/95 px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-deep-green backdrop-blur-sm sm:bottom-5 sm:left-5">
                     {attraction.image.caption}
                   </span>
                 </motion.div>
