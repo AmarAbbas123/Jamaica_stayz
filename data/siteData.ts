@@ -86,39 +86,27 @@ export const siteData = {
       src: "/images/Tamarind Tree Resort 1003547032.jpg",
       alt: "Tamarind Tree Resort villa exterior and poolside terrace in Runaway Bay, Jamaica",
     },
-    searchBar: {
-      badge: "Display Preview",
-      fields: [
-        {
-          id: "location",
-          label: "Destination",
-          placeholder: "Tamarind Tree Resort, Runaway Bay",
-          icon: "location",
-        },
-        {
-          id: "check-in",
-          label: "Check-in",
-          placeholder: "Select date",
-          icon: "calendar",
-        },
-        {
-          id: "check-out",
-          label: "Check-out",
-          placeholder: "Select date",
-          icon: "calendar",
-        },
-      ] satisfies SearchField[],
-      ctaLabel: "Check Dates",
-    },
-    atmosphereSlider: {
-      label: "Atmosphere",
-      morningLabel: "Morning",
-      sunsetLabel: "Sunset",
-      stages: [
-        { max: 25, label: "Morning Light" },
-        { max: 60, label: "Midday Sun" },
-        { max: 85, label: "Golden Hour" },
-        { max: 100, label: "Island Sunset" },
+    skySlider: {
+      promptLabel: "Drag the sky",
+      minMinutes: 360, // 06:00
+      maxMinutes: 1380, // 23:00
+      defaultMinutes: 540, // 09:00
+      stepMinutes: 5,
+      markers: [
+        { minutes: 360, label: "06:00" },
+        { minutes: 600, label: "10:00" },
+        { minutes: 840, label: "14:00" },
+        { minutes: 1080, label: "18:00" },
+        { minutes: 1380, label: "23:00" },
+      ],
+      periods: [
+        { maxMinutes: 450, label: "Dawn" },
+        { maxMinutes: 690, label: "Morning Light" },
+        { maxMinutes: 930, label: "Midday Sun" },
+        { maxMinutes: 1050, label: "Late Afternoon" },
+        { maxMinutes: 1140, label: "Golden Sunset" },
+        { maxMinutes: 1230, label: "Dusk" },
+        { maxMinutes: 1380, label: "Island Night" },
       ],
     },
     scrollHint: "Scroll to explore",

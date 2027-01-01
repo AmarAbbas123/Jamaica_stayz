@@ -10,70 +10,210 @@ import { siteData } from "@/data/siteData";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-function FieldIcon({ type }: { type: "location" | "calendar" }) {
-  if (type === "location") {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="h-4 w-4 shrink-0 text-[#01BF63]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.8}
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z"
-        />
-        <circle cx="12" cy="11" r="2.2" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0 text-[#01BF63]"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-    >
-      <rect x="3.5" y="5.5" width="17" height="15" rx="2" />
-      <path strokeLinecap="round" d="M8 3.5v4M16 3.5v4M3.5 10.5h17" />
-    </svg>
-  );
+interface SkyKeyframe {
+  minutes: number;
+  skyTop: [number, number, number, number];
+  skyMid: [number, number, number, number];
+  skyBottom: [number, number, number, number];
+  tint: [number, number, number, number];
+  brightness: number;
+  saturate: number;
+  contrast: number;
+  sepia: number;
 }
 
-function getAtmosphereStageLabel(value: number): string {
-  const match = siteData.hero.atmosphereSlider.stages.find(
-    (stage) => value <= stage.max,
+const SKY_KEYFRAMES: SkyKeyframe[] = [
+  {
+    // 06:00 — Dawn
+    minutes: 360,
+    skyTop: [55, 38, 58, 0.48],
+    skyMid: [253, 245, 198, 0.3],
+    skyBottom: [11, 19, 28, 0.68],
+    tint: [253, 245, 198, 0.14],
+    brightness: 0.92,
+    saturate: 0.94,
+    contrast: 1.0,
+    sepia: 0.06,
+  },
+  {
+    // 09:00 — Crisp Morning
+    minutes: 540,
+    skyTop: [1, 191, 99, 0.14],
+    skyMid: [253, 245, 198, 0.18],
+    skyBottom: [11, 19, 28, 0.56],
+    tint: [253, 245, 198, 0.06],
+    brightness: 1.03,
+    saturate: 1.05,
+    contrast: 1.02,
+    sepia: 0,
+  },
+  {
+    // 13:00 — Midday Sun
+    minutes: 780,
+    skyTop: [1, 191, 99, 0.08],
+    skyMid: [236, 255, 7, 0.1],
+    skyBottom: [11, 19, 28, 0.52],
+    tint: [236, 255, 7, 0.04],
+    brightness: 1.06,
+    saturate: 1.08,
+    contrast: 1.04,
+    sepia: 0,
+  },
+  {
+    // 18:00 — Golden Sunset
+    minutes: 1080,
+    skyTop: [55, 38, 58, 0.64],
+    skyMid: [236, 255, 7, 0.28],
+    skyBottom: [55, 38, 58, 0.84],
+    tint: [236, 255, 7, 0.16],
+    brightness: 0.93,
+    saturate: 1.22,
+    contrast: 1.05,
+    sepia: 0.2,
+  },
+  {
+    // 20:00 — Dusk
+    minutes: 1200,
+    skyTop: [55, 38, 58, 0.82],
+    skyMid: [55, 38, 58, 0.58],
+    skyBottom: [11, 19, 28, 0.9],
+    tint: [55, 38, 58, 0.34],
+    brightness: 0.72,
+    saturate: 0.88,
+    contrast: 1.06,
+    sepia: 0.06,
+  },
+  {
+    // 23:00 — Island Night
+    minutes: 1380,
+    skyTop: [11, 19, 28, 0.9],
+    skyMid: [55, 38, 58, 0.76],
+    skyBottom: [11, 19, 28, 0.95],
+    tint: [11, 19, 28, 0.48],
+    brightness: 0.56,
+    saturate: 0.76,
+    contrast: 1.1,
+    sepia: 0,
+  },
+];
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+function lerpRgba(
+  c1: [number, number, number, number],
+  c2: [number, number, number, number],
+  t: number,
+): string {
+  const r = Math.round(lerp(c1[0], c2[0], t));
+  const g = Math.round(lerp(c1[1], c2[1], t));
+  const b = Math.round(lerp(c1[2], c2[2], t));
+  const a = lerp(c1[3], c2[3], t).toFixed(3);
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+}
+
+function getSkyState(minutes: number) {
+  let start = SKY_KEYFRAMES[0];
+  let end = SKY_KEYFRAMES[SKY_KEYFRAMES.length - 1];
+
+  for (let i = 0; i < SKY_KEYFRAMES.length - 1; i += 1) {
+    if (
+      minutes >= SKY_KEYFRAMES[i].minutes &&
+      minutes <= SKY_KEYFRAMES[i + 1].minutes
+    ) {
+      start = SKY_KEYFRAMES[i];
+      end = SKY_KEYFRAMES[i + 1];
+      break;
+    }
+  }
+
+  const span = Math.max(1, end.minutes - start.minutes);
+  const t = Math.min(1, Math.max(0, (minutes - start.minutes) / span));
+
+  const skyTop = lerpRgba(start.skyTop, end.skyTop, t);
+  const skyMid = lerpRgba(start.skyMid, end.skyMid, t);
+  const skyBottom = lerpRgba(start.skyBottom, end.skyBottom, t);
+  const photoTint = lerpRgba(start.tint, end.tint, t);
+
+  const brightness = lerp(start.brightness, end.brightness, t).toFixed(3);
+  const saturate = lerp(start.saturate, end.saturate, t).toFixed(3);
+  const contrast = lerp(start.contrast, end.contrast, t).toFixed(3);
+  const sepia = lerp(start.sepia, end.sepia, t).toFixed(3);
+
+  // Sun arc from 06:00 (360) to 19:00 (1140), dipping below horizon afterwards
+  const sunArcProgress = Math.min(1, Math.max(0, (minutes - 360) / (1140 - 360)));
+  const sunX = 12 + sunArcProgress * 76;
+  const baseSunY = 66 - Math.sin(sunArcProgress * Math.PI) * 50;
+  const postSunsetDip =
+    minutes > 1140 ? ((minutes - 1140) / (1380 - 1140)) * 22 : 0;
+  const sunY = baseSunY + postSunsetDip;
+
+  let sunOpacity = 1;
+  if (minutes < 420) {
+    sunOpacity = 0.72 + ((minutes - 360) / 60) * 0.28;
+  } else if (minutes > 1110) {
+    sunOpacity = Math.max(0, 1 - (minutes - 1110) / 90);
+  }
+
+  const nightOpacity =
+    minutes > 1160 ? Math.min(1, (minutes - 1160) / 140) : 0;
+
+  return {
+    skyGradient: `linear-gradient(180deg, ${skyTop} 0%, ${skyMid} 48%, ${skyBottom} 100%)`,
+    photoTint,
+    photoFilter: `brightness(${brightness}) saturate(${saturate}) contrast(${contrast}) sepia(${sepia})`,
+    sunX,
+    sunY,
+    sunOpacity,
+    nightOpacity,
+  };
+}
+
+function formatTime24(minutes: number): string {
+  const hrs = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+}
+
+function getPeriodLabel(minutes: number): string {
+  const match = siteData.hero.skySlider.periods.find(
+    (period) => minutes <= period.maxMinutes,
   );
   return (
     match?.label ??
-    siteData.hero.atmosphereSlider.stages[
-      siteData.hero.atmosphereSlider.stages.length - 1
-    ].label
+    siteData.hero.skySlider.periods[siteData.hero.skySlider.periods.length - 1]
+      .label
   );
 }
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const [atmosphere, setAtmosphere] = useState(18);
+  const sliderConfig = siteData.hero.skySlider;
+  const [minutes, setMinutes] = useState<number>(sliderConfig.defaultMinutes);
+
   const sectionRef = useRef<HTMLElement>(null);
+  const photoMaskRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const isPointerDraggingRef = useRef(false);
 
-  const progress = atmosphere / 100;
-  const stageLabel = getAtmosphereStageLabel(atmosphere);
+  const sky = getSkyState(minutes);
+  const timeLabel = formatTime24(minutes);
+  const periodLabel = getPeriodLabel(minutes);
+  const sliderPercent =
+    ((minutes - sliderConfig.minMinutes) /
+      (sliderConfig.maxMinutes - sliderConfig.minMinutes)) *
+    100;
 
   useEffect(() => {
     const sectionEl = sectionRef.current;
+    const photoMaskEl = photoMaskRef.current;
     const parallaxEl = parallaxRef.current;
     const headlineEl = headlineRef.current;
 
-    if (!sectionEl || !parallaxEl || !headlineEl) return;
+    if (!sectionEl || !photoMaskEl || !parallaxEl || !headlineEl) return;
 
     let isCancelled = false;
     let headlineSplit: SplitText | null = null;
@@ -89,7 +229,21 @@ export function Hero() {
       (context) => {
         const { allowMotion, isDesktop } = context.conditions ?? {};
 
-        // Desktop-only subtle scroll parallax (disabled on phones & reduced motion)
+        // Soft photo wipe reveal on load
+        if (allowMotion) {
+          gsap.fromTo(
+            photoMaskEl,
+            { clipPath: "inset(4% 0% 0% 0%)", opacity: 0.85 },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              opacity: 1,
+              duration: 1.25,
+              ease: "power3.out",
+            },
+          );
+        }
+
+        // Desktop-only subtle scroll parallax (turned off on phones & reduced motion)
         if (isDesktop) {
           gsap.fromTo(
             parallaxEl,
@@ -151,69 +305,138 @@ export function Hero() {
     };
   }, []);
 
+  const updateMinutesFromClientX = (clientX: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const rect = track.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const rawMinutes =
+      sliderConfig.minMinutes +
+      ratio * (sliderConfig.maxMinutes - sliderConfig.minMinutes);
+    const snapped =
+      Math.round(rawMinutes / sliderConfig.stepMinutes) *
+      sliderConfig.stepMinutes;
+    setMinutes(
+      Math.min(sliderConfig.maxMinutes, Math.max(sliderConfig.minMinutes, snapped)),
+    );
+  };
+
+  const handleTrackPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    isPointerDraggingRef.current = true;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    updateMinutesFromClientX(event.clientX);
+  };
+
+  const handleTrackPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!isPointerDraggingRef.current) return;
+    updateMinutesFromClientX(event.clientX);
+  };
+
+  const stopTrackDragging = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!isPointerDraggingRef.current) return;
+    isPointerDraggingRef.current = false;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
   return (
     <section
       ref={sectionRef}
       aria-label="Hero"
       className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#37263A] text-white"
     >
-      {/* Background Villa Photo: GSAP Parallax Outer + Motion Slow Zoom Inner */}
-      <div
-        ref={parallaxRef}
-        className="pointer-events-none absolute -inset-y-[12%] inset-x-0 will-change-transform"
-      >
-        <motion.div
-          initial={{ scale: 1 }}
-          animate={{ scale: prefersReducedMotion ? 1 : 1.06 }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 18,
-            ease: "easeOut",
-          }}
-          className="relative h-full w-full will-change-transform"
+      {/* Background Photo with Soft Wipe + Desktop Parallax + Dynamic Photo Tint */}
+      <div ref={photoMaskRef} className="pointer-events-none absolute inset-0">
+        <div
+          ref={parallaxRef}
+          className="absolute -inset-y-[12%] inset-x-0 will-change-transform"
         >
-          <Image
-            src={siteData.hero.image.src}
-            alt={siteData.hero.image.alt}
-            fill
-            preload
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </motion.div>
+          <div
+            style={{ filter: sky.photoFilter }}
+            className="relative h-full w-full transition-[filter] duration-150 ease-out"
+          >
+            <Image
+              src={siteData.hero.image.src}
+              alt={siteData.hero.image.alt}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </div>
+        </div>
       </div>
+
+      {/* Dynamic Photo Tint Layer */}
+      <div
+        aria-hidden="true"
+        style={{ backgroundColor: sky.photoTint }}
+        className="pointer-events-none absolute inset-0 mix-blend-multiply transition-colors duration-150 ease-out"
+      />
+
+      {/* Dynamic Sun / Celestial Arc */}
+      <div
+        aria-hidden="true"
+        style={{
+          left: `${sky.sunX}%`,
+          top: `${sky.sunY}%`,
+          opacity: sky.sunOpacity,
+        }}
+        className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+      >
+        {/* Outer Warm Halo */}
+        <div
+          className="h-56 w-56 rounded-full blur-2xl sm:h-72 sm:w-72"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(236, 255, 7, 0.42) 0%, rgba(253, 245, 198, 0.22) 45%, transparent 72%)",
+          }}
+        />
+        {/* Crisp Sun Disc */}
+        <div
+          className="absolute left-1/2 top-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_40px_rgba(236,255,7,0.8)] sm:h-14 sm:w-14"
+          style={{
+            background:
+              "radial-gradient(circle at 35% 35%, #FFFFFF 0%, #FDF5C6 45%, #ECFF07 100%)",
+          }}
+        />
+      </div>
+
+      {/* Night Crescent & Quiet Sky Glow (19:20–23:00) */}
+      <div
+        aria-hidden="true"
+        style={{ opacity: sky.nightOpacity }}
+        className="pointer-events-none absolute right-[16%] top-[18%] transition-opacity duration-300"
+      >
+        <div
+          className="h-44 w-44 rounded-full blur-2xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(253, 245, 198, 0.22) 0%, rgba(1, 191, 99, 0.08) 45%, transparent 70%)",
+          }}
+        />
+        <div className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FDF5C6]/85 shadow-[0_0_24px_rgba(253,245,198,0.55)]" />
+      </div>
+
+      {/* Dynamic Sky Gradient Overlay */}
+      <div
+        aria-hidden="true"
+        style={{ background: sky.skyGradient }}
+        className="pointer-events-none absolute inset-0"
+      />
 
       {/* Base Contrast Scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B131C]/45 via-transparent to-[#0B131C]/65"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B131C]/35 via-transparent to-[#0B131C]/75"
       />
 
-      {/* Morning Overlay (fades out as slider moves toward sunset) */}
-      <div
-        aria-hidden="true"
-        style={{
-          opacity: 1 - progress,
-          background:
-            "linear-gradient(180deg, rgba(253, 245, 198, 0.24) 0%, rgba(1, 191, 99, 0.06) 45%, rgba(11, 19, 28, 0.62) 100%)",
-        }}
-        className="pointer-events-none absolute inset-0 transition-opacity duration-150 ease-out"
-      />
-
-      {/* Sunset Overlay (builds warm golden-yellow & plum glow as slider increases) */}
-      <div
-        aria-hidden="true"
-        style={{
-          opacity: progress,
-          background:
-            "radial-gradient(circle at 75% 32%, rgba(236, 255, 7, 0.22), transparent 55%), linear-gradient(180deg, rgba(55, 38, 58, 0.68) 0%, rgba(236, 255, 7, 0.14) 48%, rgba(55, 38, 58, 0.9) 100%)",
-        }}
-        className="pointer-events-none absolute inset-0 transition-opacity duration-150 ease-out"
-      />
-
-      {/* Hero Foreground Content */}
+      {/* Foreground Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col px-5 pb-8 pt-28 sm:px-8 sm:pb-12 sm:pt-32 lg:px-12 lg:pb-14">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-[2px] w-8 bg-[#ECFF07]" />
             <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#FDF5C6] sm:text-xs">
@@ -223,162 +446,131 @@ export function Hero() {
 
           <h1
             ref={headlineRef}
-            className="mt-4 font-serif text-[2.5rem] font-normal leading-[1.06] tracking-[-0.01em] text-white sm:mt-5 sm:text-5xl md:text-6xl lg:text-[4.25rem]"
+            className="mt-4 font-serif text-[3rem] font-normal leading-[0.98] tracking-[-0.02em] text-white sm:mt-5 sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[5.75rem]"
           >
             {siteData.hero.headline}
           </h1>
 
-          <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-[#FDF5C6]/90 sm:mt-5 sm:text-base md:text-[1.0625rem]">
+          <p className="mt-5 max-w-xl text-sm font-light leading-relaxed text-[#FDF5C6]/90 sm:mt-6 sm:text-base md:text-lg">
             {siteData.hero.subtitle}
           </p>
         </div>
 
-        {/* Display-Only Date Search Bar */}
+        {/* "Drag the sky" Interactive Slider (06:00 — 23:00) */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: prefersReducedMotion ? 0 : 0.9,
-            delay: prefersReducedMotion ? 0 : 0.16,
+            duration: prefersReducedMotion ? 0 : 0.85,
+            delay: prefersReducedMotion ? 0 : 0.2,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="mt-8 w-full max-w-4xl sm:mt-10"
+          className="mt-9 w-full sm:mt-12"
         >
-          <div
-            role="search"
-            aria-label="Stay dates preview"
-            className="rounded-2xl border border-white/60 bg-white/95 p-2 text-[#0B131C] shadow-[0_24px_60px_-15px_rgba(11,19,28,0.45)] backdrop-blur-md lg:rounded-full lg:p-2"
-          >
-            <div className="grid grid-cols-1 divide-y divide-[#0B131C]/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[1.45fr_1fr_1fr_auto] lg:items-center lg:divide-x lg:divide-[#0B131C]/12">
-              {siteData.hero.searchBar.fields.map((field, index) => (
-                <div
-                  key={field.id}
-                  className={`flex items-start gap-3 px-4 py-3 sm:py-3.5 lg:px-5 ${
-                    index === 0
-                      ? "sm:col-span-2 sm:border-b sm:border-[#0B131C]/10 lg:col-span-1 lg:border-b-0"
-                      : ""
-                  } ${
-                    index === 1
-                      ? "sm:border-r sm:border-[#0B131C]/10 lg:border-r-0"
-                      : ""
-                  }`}
-                >
-                  <div className="mt-0.5">
-                    <FieldIcon type={field.icon} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[#0B131C]/60">
-                      {field.label}
+          <div className="rounded-3xl border border-white/20 bg-[#37263A]/72 p-4 backdrop-blur-md shadow-[0_24px_60px_-20px_rgba(11,19,28,0.65)] sm:px-7 sm:py-5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
+              {/* Left Readout: Prompt + Live Time + Period Badge */}
+              <div className="flex flex-wrap items-center justify-between gap-4 lg:min-w-[270px] lg:justify-start">
+                <div>
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.22em] text-[#FDF5C6]/80">
+                    {sliderConfig.promptLabel}
+                  </span>
+                  <div className="mt-1 flex items-center gap-3">
+                    <span
+                      aria-live="polite"
+                      className="font-serif text-3xl font-normal tabular-nums leading-none text-white sm:text-4xl"
+                    >
+                      {timeLabel}
                     </span>
-                    <span className="mt-0.5 block truncate text-sm font-normal text-[#0B131C] sm:text-[15px]">
-                      {field.placeholder}
+                    <span className="inline-flex items-center rounded-full bg-[#ECFF07] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#0B131C]">
+                      {periodLabel}
                     </span>
                   </div>
                 </div>
-              ))}
-
-              <div className="pt-2 sm:col-span-2 sm:px-2 sm:pb-1 sm:pt-2 lg:col-span-1 lg:p-0 lg:pl-3">
-                <motion.button
-                  type="button"
-                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  aria-label={`${siteData.hero.searchBar.ctaLabel} (visual preview)`}
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#01BF63] px-7 text-xs font-medium uppercase tracking-[0.2em] text-[#0B131C] transition-colors duration-300 hover:bg-[#ECFF07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01BF63] lg:w-auto lg:rounded-full"
-                >
-                  {siteData.hero.searchBar.ctaLabel}
-                </motion.button>
               </div>
-            </div>
-          </div>
-        </motion.div>
 
-        {/* Morning-to-Sunset Interactive Atmosphere Slider */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 0.9,
-            delay: prefersReducedMotion ? 0 : 0.26,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="mt-5 w-full max-w-4xl"
-        >
-          <div className="flex flex-col gap-3 rounded-2xl border border-white/20 bg-[#37263A]/65 px-4 py-3.5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:rounded-full sm:px-6 sm:py-3">
-            <div className="flex items-center justify-between gap-3 sm:justify-start">
-              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#FDF5C6]/85">
-                {siteData.hero.atmosphereSlider.label}
-              </span>
-              <span className="inline-flex items-center rounded-full bg-[#ECFF07] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#0B131C]">
-                {stageLabel}
-              </span>
-            </div>
-
-            <div className="flex flex-1 items-center gap-3 sm:max-w-md">
-              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#FDF5C6]">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="h-3.5 w-3.5 text-[#FDF5C6]"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                >
-                  <circle cx="12" cy="12" r="4" />
-                  <path
-                    strokeLinecap="round"
-                    d="M12 3v2m0 14v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M3 12h2m14 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
-                  />
-                </svg>
-                <span>{siteData.hero.atmosphereSlider.morningLabel}</span>
-              </span>
-
-              <div className="relative flex h-8 flex-1 items-center">
+              {/* Right Track: Pointer Drag + Touch Swipe + Keyboard Range */}
+              <div className="flex-1">
                 <div
-                  aria-hidden="true"
-                  className="h-1.5 w-full overflow-hidden rounded-full bg-white/20"
+                  ref={trackRef}
+                  onPointerDown={handleTrackPointerDown}
+                  onPointerMove={handleTrackPointerMove}
+                  onPointerUp={stopTrackDragging}
+                  onPointerCancel={stopTrackDragging}
+                  className="relative flex h-11 touch-none select-none items-center cursor-grab active:cursor-grabbing"
                 >
+                  {/* Full Track Background */}
                   <div
-                    style={{ width: `${atmosphere}%` }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#FDF5C6] via-[#01BF63] to-[#ECFF07]"
-                  />
-                </div>
-                <div
-                  aria-hidden="true"
-                  style={{ left: `calc(${atmosphere}% - 9px)` }}
-                  className="pointer-events-none absolute flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-[#0B131C] bg-[#ECFF07] shadow-md"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#0B131C]" />
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={atmosphere}
-                  onChange={(event) => setAtmosphere(Number(event.target.value))}
-                  aria-label="Shift hero lighting overlay from morning to sunset"
-                  aria-valuetext={`${atmosphere}% — ${stageLabel}`}
-                  className="absolute inset-0 h-full w-full cursor-grab opacity-0 active:cursor-grabbing"
-                />
-              </div>
+                    aria-hidden="true"
+                    className="h-2 w-full overflow-hidden rounded-full bg-white/18"
+                  >
+                    <div
+                      style={{ width: `${sliderPercent}%` }}
+                      className="h-full rounded-full bg-gradient-to-r from-[#FDF5C6] via-[#01BF63] to-[#ECFF07]"
+                    />
+                  </div>
 
-              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#ECFF07]">
-                <span>{siteData.hero.atmosphereSlider.sunsetLabel}</span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="h-3.5 w-3.5 text-[#ECFF07]"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M17 18a5 5 0 0 0-10 0M12 9V5m-6.36 6.64 1.41 1.41M2 18h20M18.36 11.64l-1.41 1.41"
+                  {/* Subtle Hour Tick Marks */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 flex justify-between px-0.5"
+                  >
+                    {sliderConfig.markers.map((marker) => (
+                      <span
+                        key={marker.minutes}
+                        className="h-3 w-px bg-white/35"
+                      />
+                    ))}
+                  </div>
+
+                  {/* Sun Thumb */}
+                  <div
+                    aria-hidden="true"
+                    style={{ left: `calc(${sliderPercent}% - 13px)` }}
+                    className="pointer-events-none absolute flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 border-[#0B131C] bg-[#ECFF07] shadow-[0_0_18px_rgba(236,255,7,0.65)]"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-[#0B131C]" />
+                  </div>
+
+                  {/* Accessible Native Range Input for Keyboard & Screen Readers */}
+                  <input
+                    type="range"
+                    min={sliderConfig.minMinutes}
+                    max={sliderConfig.maxMinutes}
+                    step={sliderConfig.stepMinutes}
+                    value={minutes}
+                    onChange={(event) => setMinutes(Number(event.target.value))}
+                    aria-label="Drag the sky from 06:00 to 23:00"
+                    aria-valuetext={`${timeLabel}, ${periodLabel}`}
+                    className="peer absolute inset-0 h-full w-full cursor-grab opacity-0 active:cursor-grabbing"
                   />
-                </svg>
-              </span>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-1 rounded-full ring-2 ring-transparent peer-focus-visible:ring-[#01BF63]"
+                  />
+                </div>
+
+                {/* Clickable Hour Markers */}
+                <div className="mt-1.5 flex items-center justify-between">
+                  {sliderConfig.markers.map((marker) => {
+                    const isClosest = Math.abs(minutes - marker.minutes) <= 45;
+                    return (
+                      <button
+                        key={marker.minutes}
+                        type="button"
+                        onClick={() => setMinutes(marker.minutes)}
+                        className={`rounded px-1 py-0.5 text-[11px] tabular-nums tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ECFF07] ${
+                          isClosest
+                            ? "font-medium text-[#ECFF07]"
+                            : "text-[#FDF5C6]/70 hover:text-white"
+                        }`}
+                      >
+                        {marker.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>
