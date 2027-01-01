@@ -46,6 +46,11 @@ export interface GalleryPhoto {
   caption: string;
 }
 
+export interface AttractionDetail {
+  label: string;
+  value: string;
+}
+
 export const siteData = {
   brand: {
     name: "Island Stayz",
@@ -301,5 +306,25 @@ export const siteData = {
         caption: "Tropical Grounds",
       },
     ] satisfies GalleryPhoto[],
+  },
+  attraction: {
+    eyebrow: "Local Attraction",
+    badge: "Ocho Rios",
+    title: "Dunn’s River Falls, Ocho Rios",
+    summary:
+      "Jamaica’s iconic terraced waterfalls in Ocho Rios, featured alongside your stay at Tamarind Tree Resort.",
+    image: {
+      src: "/images/dunns-river-falls.jpg",
+      alt: "Terraced limestone waterfalls and emerald pools at Dunn's River Falls in Ocho Rios, Jamaica",
+      caption: "Dunn’s River Falls · Ocho Rios",
+    },
+    details: [
+      { label: "Destination", value: "Dunn’s River Falls, Ocho Rios" },
+      { label: "Distance & travel time", value: "To be confirmed" },
+      { label: "Excursion schedule", value: "To be confirmed" },
+      { label: "Entry & guide pricing", value: "To be confirmed" },
+    ] satisfies AttractionDetail[],
+    ctaLabel: "Explore upcoming services",
+    ctaHref: "#coming-soon",
   },
 } as const;

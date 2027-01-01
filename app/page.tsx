@@ -4,6 +4,7 @@ import { IntroStory } from "@/components/IntroStory";
 import { FeaturedVilla } from "@/components/FeaturedVilla";
 import { VillaSpaces } from "@/components/VillaSpaces";
 import { PhotoGallery } from "@/components/PhotoGallery";
+import { Attraction } from "@/components/Attraction";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <FeaturedVilla />
         <VillaSpaces />
         <PhotoGallery />
+        <Attraction />
       </main>
     </div>
   );
