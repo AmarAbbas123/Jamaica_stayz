@@ -5,6 +5,7 @@ import { FeaturedVilla } from "@/components/FeaturedVilla";
 import { VillaSpaces } from "@/components/VillaSpaces";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { Attraction } from "@/components/Attraction";
+import { DayTimeline } from "@/components/DayTimeline";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <VillaSpaces />
         <PhotoGallery />
         <Attraction />
+        <DayTimeline />
       </main>
     </div>
   );

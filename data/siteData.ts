@@ -51,6 +51,15 @@ export interface AttractionDetail {
   value: string;
 }
 
+export interface TimelineMoment {
+  id: string;
+  time: string;
+  title: string;
+  description: string;
+  src: string;
+  alt: string;
+}
+
 export const siteData = {
   brand: {
     name: "Island Stayz",
@@ -320,5 +329,68 @@ export const siteData = {
     ] satisfies AttractionDetail[],
     ctaLabel: "Explore upcoming services",
     ctaHref: "#coming-soon",
+  },
+  dayTimeline: {
+    eyebrow: "A Day at the Villa",
+    badge: "07:00 — 21:30",
+    title: "From First Light to Quiet Evening",
+    subtitle:
+      "Scroll through the day or select any hour to see Tamarind Tree Resort shift from morning grounds to quiet evening rest.",
+    moments: [
+      {
+        id: "day-0700",
+        time: "07:00",
+        title: "Morning on the Grounds",
+        description:
+          "Early daylight across the shaded green lawn and mature palms surrounding the villa.",
+        src: "/images/Tamarind Tree Resort 1003514505.jpg",
+        alt: "Shaded green lawn and tropical trees at Tamarind Tree Resort in morning light",
+      },
+      {
+        id: "day-0930",
+        time: "09:30",
+        title: "Poolside Terrace",
+        description:
+          "Sunlit hours beside the pool deck and terrace framed by tropical greenery.",
+        src: "/images/Tamarind Tree Resort 1003547032.jpg",
+        alt: "Swimming pool terrace and villa exterior at Tamarind Tree Resort",
+      },
+      {
+        id: "day-1300",
+        time: "13:00",
+        title: "Covered Veranda",
+        description:
+          "Midday shade along the stone-paved veranda entrance and potted palms.",
+        src: "/images/Tamarind Tree Resort 1003514504.jpg",
+        alt: "Covered stone terrace entrance with tropical plants",
+      },
+      {
+        id: "day-1630",
+        time: "16:30",
+        title: "Living & Dining Area",
+        description:
+          "Step indoors to the tiled living and dining room as the afternoon cools.",
+        src: "/images/Tamarind Tree Resort 1003514510.jpg",
+        alt: "Indoor living and dining room at Tamarind Tree Resort",
+      },
+      {
+        id: "day-1900",
+        time: "19:00",
+        title: "Kitchen & Evening Table",
+        description:
+          "Evening dining indoors with kitchen and table space ready for dinner.",
+        src: "/images/Tamarind Tree Resort 1003514514.jpg",
+        alt: "Kitchen and dining area inside Tamarind Tree Resort",
+      },
+      {
+        id: "day-2130",
+        time: "21:30",
+        title: "Quiet Bedroom Suite",
+        description:
+          "Settle into the calm of one of the villa’s three bedrooms for the night.",
+        src: "/images/Tamarind Tree Resort 1003514512.jpg",
+        alt: "Guest bedroom prepared for the evening at Tamarind Tree Resort",
+      },
+    ] satisfies TimelineMoment[],
   },
 } as const;
