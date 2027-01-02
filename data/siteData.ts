@@ -393,4 +393,21 @@ export const siteData = {
       },
     ] satisfies TimelineMoment[],
   },
+  featureMarquee: {
+    eyebrow: "Seen at Tamarind Tree Resort",
+    rowOne: [
+      "Swimming Pool",
+      "Poolside Terrace",
+      "Covered Veranda",
+      "Sun Loungers",
+      "Tropical Grounds",
+    ],
+    rowTwo: [
+      "3 Bedrooms",
+      "Living & Dining Area",
+      "Kitchen Space",
+      "Runaway Bay",
+      "Private Grounds",
+    ],
+  },
 } as const;
